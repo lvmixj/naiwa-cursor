@@ -1,8 +1,8 @@
-# Naiwa Cursor Theme
+# Naiwa Cursor Theme for Linux
 
 English | [简体中文](README.zh-CN.md)
 
-A cute Naiwa cursor theme for Linux and Windows, with 17 cursor states.
+A Linux adaptation of the Naiwa cursor theme, with 17 cursor states. The original Windows files are also included.
 
 ![Preview of the 17 Naiwa cursor states](%E6%80%BB%E8%A7%88.png)
 
