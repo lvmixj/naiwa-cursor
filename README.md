@@ -1,20 +1,40 @@
-# 奶蛙 Windows 鼠标指针皮肤（17 种状态）
+# Naiwa Cursor Theme
 
-适用于 Windows 10/11 的奶蛙主题光标套装，包含 17 种 `.cur` 指针及设计母版。
+English | [简体中文](README.zh-CN.md)
 
-## 使用方法
+A Naiwa cursor theme with 17 character illustrations and cursor states. This fork adds an Xcursor theme for Linux to the original Windows cursor pack.
 
-1. 下载仓库 ZIP 并解压，或克隆仓库，保留完整目录结构。
-2. 在项目根目录双击 `install.cmd` 安装。
-3. 恢复 Windows 默认指针时，在项目根目录双击 `restore.cmd`。
+![Preview of the 17 Naiwa cursor states](%E6%80%BB%E8%A7%88.png)
 
-安装和恢复脚本会从自身所在目录调用所需文件，因此可以移动整个项目文件夹后使用；不要单独移动脚本或 `.cur` 文件。安装只修改当前 Windows 用户的指针设置，无需管理员权限。
+## Linux
 
-## 部署提示
+The `linux/Naiwa` directory contains Xcursor images at 32, 48, 64, 96 and 128 pixels. It was tested on Ubuntu GNOME with an X11 session. Other desktop environments may require selecting the theme in their appearance settings.
 
-- 创建桌面快捷方式时，快捷方式应直接指向仓库中的 `install.cmd` 或 `restore.cmd`，并将“起始位置”设为项目根目录。
-- 不要自行生成或调用其他包装脚本，也不要重命名、复制或移动仓库入口文件。
+To install for the current user:
 
-部分应用会自行绘制指针，可能不受 Windows 主题设置影响。
+```sh
+mkdir -p ~/.local/share/icons ~/.icons
+cp -a linux/Naiwa ~/.local/share/icons/
+ln -s ~/.local/share/icons/Naiwa ~/.icons/Naiwa
+```
+
+If either destination already exists, remove or rename the existing theme or link before installing.
+
+On GNOME, record the current theme so you can restore it later, then apply Naiwa:
+
+```sh
+gsettings get org.gnome.desktop.interface cursor-theme
+gsettings set org.gnome.desktop.interface cursor-theme 'Naiwa'
+```
+
+Some applications may need to be reopened to pick up the change. To restore your previous theme, set `cursor-theme` to the value recorded above.
+
+## Windows
+
+The original Windows 10/11 cursor pack and installer remain in the repository. Run `install.cmd` to install it, or `restore.cmd` to restore the default Windows cursors. Keep the repository files together so the scripts can find the cursor assets.
+
+## Attribution and license
+
+The artwork and Windows cursor pack are from [65636/naiwa-cursor](https://github.com/65636/naiwa-cursor). The upstream repository did not declare a license when this fork was created. No additional license for the artwork is implied by this fork; check with the original author before reuse beyond the permissions applicable to the original repository.
 
 
